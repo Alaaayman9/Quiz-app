@@ -1,0 +1,122 @@
+<div class="quiz-container">
+  <div *ngIf="isLoading" class="loading-spinner">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading quiz questions...</p>
+  </div>
+
+  <form *ngIf="!isLoading" [formGroup]="quizForm" (ngSubmit)="onSubmit()" class="quiz-form">
+    
+    <mat-card class="quiz-header-card">
+      <mat-card-header>
+        <mat-card-title>
+          <h1>Angular Quiz App</h1>
+        </mat-card-title>
+        <mat-card-subtitle>
+          Test your knowledge with this interactive quiz!
+        </mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+
+    <div class="questions-container">
+      <mat-card *ngFor="let q of qBank; let i = index" class="question-card">
+        <mat-card-header>
+          <mat-card-title class="question-title">
+            Question {{ i + 1 }}: {{ q.question }}
+          </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <mat-radio-group 
+            [formControlName]="q.id.toString()" 
+            class="options-group">
+            <div *ngFor="let option of q.options" class="option-item">
+              <mat-radio-button 
+                [value]="option" 
+                [color]="'primary'"
+                class="option-radio">
+                {{ option }}
+              </mat-radio-button>
+            </div>
+          </mat-radio-group>
+
+          <!-- Feedback Section -->
+          <div *ngIf="showResults" class="feedback-section">
+            <div *ngIf="q.selected === q.answer && q.selected !== ''" class="correct-feedback">
+              <mat-icon>check_circle</mat-icon>
+              <span>Correct! Well done.</span>
+            </div>
+            
+            <div *ngIf="q.selected !== q.answer && q.selected !== ''" class="incorrect-feedback">
+              <mat-icon>cancel</mat-icon>
+              <span>
+                Your answer: "{{ q.selected }}" is incorrect. 
+                <strong>Correct answer: {{ q.answer }}</strong>
+              </span>
+            </div>
+
+            <div *ngIf="!q.selected" class="not-answered-feedback">
+              <mat-icon>help</mat-icon>
+              <span>You did not answer this question.</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="actions-container" *ngIf="!showResults">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        type="submit"
+        [disabled]="!isAllQuestionsAnswered()"
+        class="submit-btn">
+        <mat-icon>send</mat-icon>
+        Submit Quiz
+      </button>
+      
+      <div *ngIf="!isAllQuestionsAnswered()" class="warning-message">
+        Please answer all questions before submitting.
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div *ngIf="showResults" class="results-section">
+      <mat-card class="results-card">
+        <mat-card-header>
+          <mat-card-title>
+            <h2>Quiz Results</h2>
+          </mat-card-title>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <div class="score-display">
+            <div class="score-circle" [class]="getScoreClass()">
+              <span class="score-number">{{ score }}</span>
+              <span class="score-total">/ {{ qBank.length }}</span>
+            </div>
+            
+            <div class="score-percentage">
+              {{ (score / qBank.length * 100).toFixed(1) }}%
+            </div>
+            
+            <div class="score-message">
+              <h3>{{ getScoreMessage() }}</h3>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button 
+              mat-raised-button 
+              color="accent" 
+              (click)="resetQuiz()"
+              class="retry-btn">
+              <mat-icon>refresh</mat-icon>
+              Try Again
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,257 @@
+.quiz-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: white;
+  text-align: center;
+}
+
+.loading-spinner p {
+  margin-top: 20px;
+  font-size: 1.2em;
+}
+
+/* Quiz Header */
+.quiz-header-card {
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.quiz-header-card h1 {
+  color: #3f51b5;
+  margin: 0;
+  font-size: 2.5em;
+  font-weight: bold;
+}
+
+/* Questions Container */
+.questions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.question-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.question-title {
+  font-size: 1.2em;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Options Styling */
+.options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.option-item {
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.option-item:hover {
+  border-color: #3f51b5;
+  background-color: #f5f5f5;
+}
+
+.option-radio {
+  width: 100%;
+}
+
+::ng-deep .option-radio .mat-radio-label {
+  width: 100%;
+}
+
+::ng-deep .option-radio .mat-radio-label-content {
+  width: 100%;
+  padding-left: 10px;
+}
+
+/* Feedback Section */
+.feedback-section {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.correct-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #4caf50;
+  background-color: #e8f5e8;
+  padding: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #4caf50;
+}
+
+.incorrect-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f44336;
+  background-color: #ffebee;
+  padding: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #f44336;
+}
+
+.not-answered-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff9800;
+  background-color: #fff3e0;
+  padding: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #ff9800;
+}
+
+/* Actions Container */
+.actions-container {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.submit-btn {
+  padding: 12px 30px;
+  font-size: 1.1em;
+  min-width: 200px;
+}
+
+.warning-message {
+  color: #ff9800;
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+/* Results Section */
+.results-section {
+  margin-top: 30px;
+}
+
+.results-card {
+  background: white;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.score-display {
+  padding: 30px;
+}
+
+.score-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border: 8px solid;
+  transition: all 0.3s ease;
+}
+
+.score-excellent {
+  border-color: #4caf50;
+  background-color: #e8f5e8;
+}
+
+.score-good {
+  border-color: #ff9800;
+  background-color: #fff3e0;
+}
+
+.score-poor {
+  border-color: #f44336;
+  background-color: #ffebee;
+}
+
+.score-number {
+  font-size: 3em;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.score-total {
+  font-size: 1.2em;
+  color: #666;
+}
+
+.score-percentage {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #333;
+}
+
+.score-message h3 {
+  margin: 15px 0;
+  font-size: 1.5em;
+}
+
+.results-actions {
+  margin-top: 20px;
+}
+
+.retry-btn {
+  padding: 12px 30px;
+  font-size: 1.1em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .quiz-container {
+    padding: 10px;
+  }
+  
+  .quiz-header-card h1 {
+    font-size: 2em;
+  }
+  
+  .question-title {
+    font-size: 1.1em;
+  }
+  
+  .option-item {
+    padding: 10px 12px;
+  }
+  
+  .score-circle {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .score-number {
+    font-size: 2.5em;
+  }
+}
